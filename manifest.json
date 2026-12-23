@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Global Outreach Messenger AI",
+  "version": "0.2.1",
+  "description": "Manage verified public organization contacts and prepare outreach emails for human review.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "downloads"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
