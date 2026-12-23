@@ -1,26 +1,32 @@
-# Global Outreach Messenger AI — GitHub Pages package (v0.2)
+# Global Outreach Messenger AI — v0.2.1
 
-## Publish from an Android phone
-1. Sign in at https://github.com.
-2. Create a new **public** repository named `global-outreach-messenger-ai` (do not initialize it with a README, license, or .gitignore because this package already contains a README).
-3. Open the new repository, choose **Add file → Upload files**.
-4. Extract this ZIP on your phone first, then upload the contents of this folder (index.html, app.js, style.css, README.md, docs/, extension/). Make sure `index.html` is at the repository root, not inside another folder.
-5. Commit the upload to the `main` branch.
-6. Open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and folder `/ (root)`, then Save.
-7. Wait for GitHub Pages to publish. The URL normally looks like `https://YOUR-GITHUB-USERNAME.github.io/global-outreach-messenger-ai/`.
+## Publish this existing repository with GitHub Pages
+The website files are already at the repository root. A GitHub Actions workflow has been added at `.github/workflows/pages.yml`.
 
-## Gmail OAuth setup after publishing
-- In Google Cloud Console, create/select a project and enable the Gmail API.
-- Configure the OAuth consent screen and add your own Gmail account as a test user if the app is in Testing.
-- Create an OAuth client of type **Web application**.
-- Add the exact published Pages origin (scheme + host, no path) as an Authorized JavaScript origin, for example `https://YOUR-GITHUB-USERNAME.github.io`.
-- Copy only the OAuth Client ID into the app's Gmail setup. Never put a client secret in this static website.
-- Google may require extra consent configuration or verification. Authorize only from Google's own consent screen.
+1. Open this repository on GitHub.
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment**, choose **GitHub Actions** as the source.
+4. Save. The workflow runs automatically on the next push to `main`; you can also run it from **Actions → Deploy website to GitHub Pages → Run workflow**.
+5. After a successful deployment, open the Pages URL shown in the workflow. For this repository it should be `https://bangu04.github.io/Global-outreach-messenger-ai/`.
 
-## Important limits
-- This is a static, browser-only dashboard. Contact records remain in the current browser's local storage and are not synced to a server. Export CSV backups and avoid storing sensitive personal information.
-- Gmail access token is held in page memory during the session; no backend token storage is provided.
-- The research buttons open public search pages. They do not scrape or verify organizations.
-- Gmail feature creates drafts only. The user must review and send manually.
-- No automatic bulk messaging, private inbox scraping, account takeover, or social-platform DM automation.
-- The extension folder is a separate Chromium extension package; GitHub Pages does not install it automatically.
+If GitHub asks to enable Pages or update repository Actions permissions, allow the standard Pages deployment workflow. No paid hosting is required for a public GitHub Pages site.
+
+## Gmail draft setup
+Gmail draft creation is not active until the owner configures Google OAuth.
+
+1. Open Google Cloud Console: https://console.cloud.google.com/
+2. Create/select a project and enable **Gmail API**.
+3. Configure the Google Auth Platform consent screen. While the app is in Testing, add the Gmail account you will use as a test user.
+4. Create an OAuth client with application type **Web application**.
+5. Add this Authorized JavaScript origin: `https://bangu04.github.io` (origin only; do not add the repository path).
+6. Copy the OAuth **Client ID** (not a client secret) into the dashboard's Gmail setup.
+7. Select **Connect Gmail** and approve the `gmail.compose` permission on Google's own consent screen.
+
+Do not put a client secret in this static website. Never share a password, OTP, recovery code or access token in chat. Google may require additional consent-screen configuration or verification depending on the account and publication status.
+
+## What this version does and does not do
+- The dashboard stores contacts in the current browser's local storage. It does not sync records to a server; export CSV backups.
+- Research buttons open Google/Bing search pages. They do not automatically collect or verify contacts.
+- Gmail integration creates drafts only. You review and send them manually.
+- The extension popup is a separate Chromium extension. It is not installed by publishing the website, and its contacts are stored separately from the website's contacts.
+- No automatic bulk sending, private inbox scraping, account takeover or unsolicited social-platform DM automation.
