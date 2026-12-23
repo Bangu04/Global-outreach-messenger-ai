@@ -30,3 +30,7 @@ Do not put a client secret in this static website. Never share a password, OTP, 
 - Gmail integration creates drafts only. You review and send them manually.
 - The extension popup is a separate Chromium extension. It is not installed by publishing the website, and its contacts are stored separately from the website's contacts.
 - No automatic bulk sending, private inbox scraping, account takeover or unsolicited social-platform DM automation.
+
+
+### Important: ChatGPT Gmail connection vs website connection
+Connecting Gmail to ChatGPT allows ChatGPT to create drafts in the connected mailbox, but it does not give a separately hosted GitHub Pages website access to that connection. The website runs in the visitor's browser and must use its own Google OAuth authorization (Client ID and approved origin) before its **Prepare draft** action can call Gmail. The website must never receive ChatGPT connector credentials or a Gmail password. If Google Cloud setup is blocked by a billing prompt, do not add a card or enable paid services; the dashboard can still research via public search links and prepare copyable/local email drafts until OAuth is available.
